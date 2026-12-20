@@ -25,7 +25,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 
 WORKSPACE_DIR = os.path.abspath(os.path.dirname(__file__))
 if not os.path.exists(os.path.join(WORKSPACE_DIR, "index.html")):
-    WORKSPACE_DIR = r"C:\Users\ajays\.gemini\antigravity\scratch\Alternative Brain Version 2"
+    WORKSPACE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 def ensure_ollama_server():
     """Ensure Ollama daemon is running on port 11434, launching it if necessary."""
@@ -35,7 +35,7 @@ def ensure_ollama_server():
     except Exception:
         pass
 
-    ollama_path = r"C:\Users\ajays\AppData\Local\Programs\Ollama\ollama.exe"
+    ollama_path = os.path.join(os.environ.get("LOCALAPPDATA", ""), "Programs", "Ollama", "ollama.exe")
     if not os.path.exists(ollama_path):
         import shutil
         ollama_path = shutil.which("ollama") or "ollama"

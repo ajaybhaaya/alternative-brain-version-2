@@ -15,7 +15,7 @@ powershell -NoProfile -Command "$c = New-Object System.Net.Sockets.TcpClient; tr
 if %ERRORLEVEL% EQU 0 goto ollama_ready
 
 echo   [*] Ollama daemon not detected. Launching ollama serve...
-set "OLLAMA_EXE=C:\Users\ajays\AppData\Local\Programs\Ollama\ollama.exe"
+set "OLLAMA_EXE=%LOCALAPPDATA%\Programs\Ollama\ollama.exe"
 if exist "%OLLAMA_EXE%" (
     start "" /B "%OLLAMA_EXE%" serve
 ) else (
